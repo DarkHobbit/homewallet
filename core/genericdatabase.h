@@ -47,7 +47,7 @@ public:
     QString dbInfo();
     QSqlDatabase& sqlDbRef();
     // Tools
-    int queryRecCount(QSqlQuery& query);
+    static int queryRecCount(QSqlQuery& query);
     bool prepQuery(QSqlQuery& q, const QString& sql);
     bool execQuery(QSqlQuery& q);
     bool execSimpleQuery(const QString& sql);

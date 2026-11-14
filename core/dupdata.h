@@ -15,8 +15,12 @@
 #define DUPDATA_H
 
 #include <QDate>
+#include <QSqlDatabase>
+#include <QSqlQuery>
 #include <QString>
 #include <QVector>
+
+#include "hwdatabase.h"
 
 // Unified duplicate search queries
 // 1) inside db, 2) db vs db 3) db vs files, 4) db vs import candidates...
@@ -34,7 +38,7 @@
 
 
 struct DupInfo {
-    int sum;
+    int id, sum;
     QString descr, src;
 };
 struct DupSet {
@@ -49,6 +53,17 @@ struct DupVector: public QVector<DupSet> {
 struct Duplicates {
     DupVector expenses, incomes, transfer;
     QString stat() const;
+};
+
+class DupFinder {
+public:
+    DupFinder(QSqlDatabase& db, const QDate& _d, int _sum);
+    int findDups(const QString& sqlDups, int idSubCat, int amountDelta);
+    void getResults(DupSet& dupSet, const QString& catName, const QString& subcatName, const HwDatabase::RevDictColl& collImp, bool showSrc);
+private:
+    QDate d;
+    int sum;
+    QSqlQuery qCandDup;
 };
 
 #endif // DUPDATA_H

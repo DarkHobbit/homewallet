@@ -82,45 +82,19 @@ bool ReportsData::findOneDuplicatesKind(HwDatabase &db, const QDate &dFrom, cons
         // Read each record
         int idOrig = qOrig.value(0).toInt();
         if (!doneIds.contains(idOrig)) {
-            int sum = qOrig.value(2).toInt();
-            int sumMin = sum-amountDelta;
-            int sumMax = sum+amountDelta;
-            QDate d = qOrig.value(1).toDate();
-            if (cnt%200==0) {
+            if (cnt%200==0)
                 emit progressUpdate(cnt*100/origCount, infoKind);
-            }
+            DupFinder finder(db.sqlDbRef(), qOrig.value(1).toDate(), qOrig.value(2).toInt());
             // Table-specific
             int idSubCat = qOrig.value(3).toInt();
-            QSqlQuery qCandDup(db.sqlDbRef());
-            DB_CHK(db.prepQuery(qCandDup, sqlDups))
-            qCandDup.bindValue(":id_subcat", idSubCat);
-            qCandDup.bindValue(":am_min", sumMin);
-            qCandDup.bindValue(":am_max", sumMax);
-            qCandDup.bindValue(":dc", d);
-            qCandDup.bindValue(":dn", d.addDays(1));
-            DB_CHK(db.execQuery(qCandDup))
             // Search all records with same attributes
-            if (db.queryRecCount(qCandDup)>1) {
+            if (finder.findDups(sqlDups, idSubCat, amountDelta)>1) {
                 DupSet dupSet;
-                dupSet.d = d;
-                dupSet.catName = collCat[idSubCat];
-                dupSet.subcatName = "";
-                if (!collSubCat.isEmpty())
-                    dupSet.subcatName = collSubCat[idSubCat];
-                qCandDup.first();
-                while (qCandDup.isValid()) {
-                    doneIds << qCandDup.value(0).toInt();
-                    DupInfo dup;
-                    dup.sum = qCandDup.value(1).toInt();
-                    dup.descr = qCandDup.value(2).toString();
-                    if (dupVec.showSrc) {
-                        int idImp = qCandDup.value(3).toInt();
-                        if (idImp>0)
-                            dup.src = collImp[idImp] + ":" + qCandDup.value(4).toString();
-                    }
-                    dupSet.dups <<dup;
-                    qCandDup.next();
-                }
+                finder.getResults(dupSet, collCat[idSubCat],
+                    collSubCat.isEmpty() ? "" : collSubCat[idSubCat],
+                    collImp, dupVec.showSrc);
+                for (const DupInfo& dup: dupSet.dups)
+                    doneIds << dup.id;
                 dupVec << dupSet;
             }
         }

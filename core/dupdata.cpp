@@ -12,6 +12,7 @@
  */
 
 #include "dupdata.h"
+#include "genericdatabase.h"
 #include "globals.h"
 
 int DupVector::totalCount() const
@@ -32,4 +33,43 @@ QString Duplicates::stat() const
         .arg(incomes.count()).arg(incomes.totalCount())
         .arg(transfer.count()).arg(transfer.totalCount())
         ;
+}
+
+DupFinder::DupFinder(QSqlDatabase &db, const QDate &_d, int _sum)
+    :d(_d), sum(_sum), qCandDup(db)
+{}
+
+int DupFinder::findDups(const QString& sqlDups, int idSubCat, int amountDelta)
+{
+    int sumMin = sum-amountDelta;
+    int sumMax = sum+amountDelta;
+    qCandDup.prepare(sqlDups);
+    qCandDup.bindValue(":id_subcat", idSubCat);
+    qCandDup.bindValue(":am_min", sumMin);
+    qCandDup.bindValue(":am_max", sumMax);
+    qCandDup.bindValue(":dc", d);
+    qCandDup.bindValue(":dn", d.addDays(1));
+    qCandDup.exec();
+    return GenericDatabase::queryRecCount(qCandDup);
+}
+
+void DupFinder::getResults(DupSet &dupSet, const QString &catName, const QString &subcatName, const HwDatabase::RevDictColl& collImp, bool showSrc)
+{
+    dupSet.d = d;
+    dupSet.catName = catName;
+    dupSet.subcatName = subcatName;
+    qCandDup.first();
+    while (qCandDup.isValid()) {
+        DupInfo dup;
+        dup.id = qCandDup.value(0).toInt();
+        dup.sum = qCandDup.value(1).toInt();
+        dup.descr = qCandDup.value(2).toString();
+        if (showSrc) {
+            int idImp = qCandDup.value(3).toInt();
+            if (idImp>0)
+                dup.src = collImp[idImp] + ":" + qCandDup.value(4).toString();
+        }
+        dupSet.dups <<dup;
+        qCandDup.next();
+    }
 }

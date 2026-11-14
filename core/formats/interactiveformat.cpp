@@ -356,25 +356,23 @@ void InteractiveFormat::completeDescr(ImpRecCandidate &c, const GenericDatabase:
         }
     }
 }
-#include <iostream>
+
 bool InteractiveFormat::searchDups(HwDatabase &db, int amountDelta)
 {
     for (ImpRecCandidate& c: candidates) {
-        QDate dc = c.opDT.date();
-        QDate dn = dc.addDays(1);
-        int sumMin = c.amount-amountDelta;
-        int sumMax = c.amount+amountDelta;
-        QSqlQuery qCandDup(db.sqlDbRef());
+        DupFinder finder(db.sqlDbRef(), c.opDT.date(), c.amount);
+        QString sqlDups = "";
+        int idSubcat = 0;
         switch (c.type) {
         case ImpRecCandidate::Unknown:
             continue;
         case ImpRecCandidate::Expense:
-            DB_CHK(db.prepQuery(qCandDup, SQL_FIND_EXPENSE_DUP))
-            qCandDup.bindValue(":id_subcat", c.idSubcat);
+            sqlDups = SQL_FIND_EXPENSE_DUP;
+            idSubcat = c.idSubcat;
             break;
         case ImpRecCandidate::Income:
-            DB_CHK(db.prepQuery(qCandDup, SQL_FIND_INCOME_DUP))
-            qCandDup.bindValue(":id_subcat", c.idSubcat);
+            sqlDups = SQL_FIND_INCOME_DUP;
+            idSubcat = c.idSubcat;
             break;
         case ImpRecCandidate::ReceiptStart:
             // TODO
@@ -382,9 +380,8 @@ bool InteractiveFormat::searchDups(HwDatabase &db, int amountDelta)
         case ImpRecCandidate::ReceiptEnd:
             continue;
         case ImpRecCandidate::Transfer:
-            std::cerr << "TR DUP " << c.idCat << std::endl;
-            DB_CHK(db.prepQuery(qCandDup, SQL_FIND_TRANSFER_DUP))
-            qCandDup.bindValue(":id_subcat", c.idCat);
+            sqlDups = SQL_FIND_TRANSFER_DUP;
+            idSubcat = c.idCat;
             break;
         case ImpRecCandidate::Debtor:
             // TODO
@@ -396,17 +393,12 @@ bool InteractiveFormat::searchDups(HwDatabase &db, int amountDelta)
         /*IncomePlan,
         ExpensePlan*/
         default:
-            _fatalError = QObject::tr("Unknown information type (%1) at %2").arg(c.type).arg(dc.toString());
+            _fatalError = QObject::tr("Unknown information type (%1) at %2")
+                .arg(c.type).arg(c.opDT.date().toString());
             return false;
         }
-        qCandDup.bindValue(":am_min", sumMin);
-        qCandDup.bindValue(":am_max", sumMax);
-        qCandDup.bindValue(":dc", dc);
-        qCandDup.bindValue(":dn", dn);
-        DB_CHK(db.execQuery(qCandDup))
-        if (db.queryRecCount(qCandDup)>0)
+        if (finder.findDups(sqlDups, idSubcat, amountDelta)>0)
             c.state = ImpRecCandidate::PossiblyDup;
-        // TODO generate dup list for context menu - generalize ReportsData::DupSet?
     }
     return true;
 }
