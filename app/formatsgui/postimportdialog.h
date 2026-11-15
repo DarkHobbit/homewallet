@@ -53,8 +53,8 @@ private:
     void updateView();
     void updateStat();
 private slots:
+    void selectionChanged();
     void setOkAccessibility();
-    void setAddAliasAccessibility();
     void on_actExpCandState_triggered();
     void on_btnAddAlias_clicked();
     void on_actAddAlias_triggered();

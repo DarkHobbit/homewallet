@@ -73,14 +73,17 @@ void PostImportDialog::setData(InteractiveFormat* _intFile, const QString& _path
     ui->tableTransfer->setModel(mSet->proxyTransfer);
     ui->tableUnknown->setModel(mSet->proxyUnknown);
 
+    connect(ui->tableExpenses->selectionModel(), SIGNAL(selectionChanged(QItemSelection,QItemSelection)), this, SLOT(selectionChanged()));
+    connect(ui->tableIncomes->selectionModel(), SIGNAL(selectionChanged(QItemSelection,QItemSelection)), this, SLOT(selectionChanged()));
+    connect(ui->tableTransfer->selectionModel(), SIGNAL(selectionChanged(QItemSelection,QItemSelection)), this, SLOT(selectionChanged()));
+
     updateStat();
     ui->btnAddAlias->setShortcut(Qt::Key_Insert);
-    /*
     connect(mSet->mdlExpense,
             SIGNAL(dataChanged(QModelIndex,QModelIndex,QVector)),
-            this, SLOT(setAddAliasAccessibility()));
+            this, SLOT(selectionChanged()));    
     // TODO debt, cred
-    */
+    selectionChanged();
 }
 
 bool PostImportDialog::eventFilter(QObject *obj, QEvent *event)
@@ -131,7 +134,29 @@ void PostImportDialog::updateStat()
 {
     ui->lbStat->setText(mSet->stat());
     setOkAccessibility();
-    //setAddAliasAccessibility();
+}
+
+void PostImportDialog::selectionChanged()
+{
+    checkActiveTab();
+    if (!activeModel || !activeView)
+        return;
+
+    int r = mappedCurrentRow();
+    if (r==-1) {
+        ui->btnAddAlias->setEnabled(false);
+        ui->actAddAlias->setEnabled(false);
+        ui->actResolveAmbiguity->setEnabled(false);
+        ui->actAddDefaultUnit->setEnabled(false);
+        return;
+    }
+
+    // set actions accessibility
+    ImpRecCandidate* c = activeModel->cand(r);
+    ui->btnAddAlias->setEnabled(c->needAddAlias());
+    ui->actAddAlias->setEnabled(c->needAddAlias());
+    ui->actResolveAmbiguity->setEnabled(c->state==ImpRecCandidate::AmbiguousSubCategory);
+    ui->actAddDefaultUnit->setEnabled(c->unitName.isEmpty());
 }
 
 void PostImportDialog::checkActiveTab()
@@ -162,6 +187,8 @@ void PostImportDialog::checkActiveTab()
 
 int PostImportDialog::mappedCurrentRow()
 {
+    if (!activeView)
+        return -1;
     QModelIndexList proxySelection = activeView->selectionModel()->selectedRows();
     if (proxySelection.count()==0)
         return -1;
@@ -175,16 +202,6 @@ int PostImportDialog::mappedCurrentRow()
 void PostImportDialog::setOkAccessibility()
 {
     ui->buttonBox->button(QDialogButtonBox::Ok)->setEnabled(mSet->canImport());
-}
-
-void PostImportDialog::setAddAliasAccessibility()
-{
-    checkActiveTab();
-    if (!activeModel || !activeView)
-        return;
-
-    int r = mappedCurrentRow();
-    ui->btnAddAlias->setEnabled(activeModel->cand(r)->needAddAlias());
 }
 
 void PostImportDialog::on_actExpCandState_triggered()
@@ -306,6 +323,8 @@ void PostImportDialog::on_actAddDefaultUnit_triggered()
 void PostImportDialog::on_btnQuickFilter_clicked()
 {
     checkActiveTab();
+    if (!activeView)
+        return;
     QSortFilterProxyModel* proxy = dynamic_cast<QSortFilterProxyModel*>(activeView->model());
     if (!proxy)
         return;

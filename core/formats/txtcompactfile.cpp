@@ -200,6 +200,7 @@ bool TxtCompactFile::importRecords(const QString &path, HwDatabase &db)
         candidates << c;
     } while (!ss.atEnd());
     // Debug
+/*
     for (const ImpRecCandidate& c: candidates)
         std::cout << "[" << c.source.toUtf8().data() << "] st "
 
@@ -208,6 +209,7 @@ bool TxtCompactFile::importRecords(const QString &path, HwDatabase &db)
                   << " сc " << c.catName.toUtf8().data()
                   << " сsc " << c.subcatName.toUtf8().data()
                   << std::endl;
+*/
     // Done
     closeFile();
     return (analyzeCandidates(db) && !candidates.isEmpty());
