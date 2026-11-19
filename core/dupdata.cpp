@@ -39,7 +39,7 @@ DupFinder::DupFinder(QSqlDatabase &db, const QDate &_d, int _sum)
     :d(_d), sum(_sum), qCandDup(db)
 {}
 
-int DupFinder::findDups(const QString& sqlDups, int idSubCat, int amountDelta)
+void DupFinder::findDups(const QString& sqlDups, int idSubCat, int amountDelta)
 {
     int sumMin = sum-amountDelta;
     int sumMax = sum+amountDelta;
@@ -50,7 +50,15 @@ int DupFinder::findDups(const QString& sqlDups, int idSubCat, int amountDelta)
     qCandDup.bindValue(":dc", d);
     qCandDup.bindValue(":dn", d.addDays(1));
     qCandDup.exec();
-    return GenericDatabase::queryRecCount(qCandDup);
+    qCandDup.first();
+}
+
+int DupFinder::count()
+{
+    if (qCandDup.isValid())
+        return GenericDatabase::queryRecCount(qCandDup);
+    else
+        return 0;
 }
 
 void DupFinder::getResults(DupSet &dupSet, const QString &catName, const QString &subcatName, const HwDatabase::RevDictColl& collImp, bool showSrc)

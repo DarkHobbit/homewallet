@@ -194,6 +194,14 @@
     <enum>QAction::NoRole</enum>
    </property>
   </action>
+  <action name="actShowDups">
+   <property name="text">
+    <string>Show duplicates</string>
+   </property>
+   <property name="menuRole">
+    <enum>QAction::NoRole</enum>
+   </property>
+  </action>
   <action name="actFilter">
    <property name="text">
     <string>Filter</string>

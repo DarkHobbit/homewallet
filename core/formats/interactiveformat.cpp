@@ -14,7 +14,6 @@
 #include <QSqlError>
 
 #include "commonexpimpdef.h"
-#include "dupdata.h"
 #include "globals.h"
 #include "interactiveformat.h"
 
@@ -282,6 +281,49 @@ bool InteractiveFormat::postImport(HwDatabase& db)
     return true;
 }
 
+DupFinder InteractiveFormat::searchDupsForOneCandidate(HwDatabase &db, ImpRecCandidate &c, int amountDelta)
+{
+    DupFinder finder(db.sqlDbRef(), c.opDT.date(), c.amount);
+    QString sqlDups = "";
+    int idSubcat = 0;
+    switch (c.type) {
+    case ImpRecCandidate::Unknown:
+        break;
+    case ImpRecCandidate::Expense:
+        sqlDups = SQL_FIND_EXPENSE_DUP;
+        idSubcat = c.idSubcat;
+        break;
+    case ImpRecCandidate::Income:
+        sqlDups = SQL_FIND_INCOME_DUP;
+        idSubcat = c.idSubcat;
+        break;
+    case ImpRecCandidate::ReceiptStart:
+        // TODO
+        break;
+    case ImpRecCandidate::ReceiptEnd:
+        break;
+    case ImpRecCandidate::Transfer:
+        sqlDups = SQL_FIND_TRANSFER_DUP;
+        idSubcat = c.idCat;
+        break;
+    case ImpRecCandidate::Debtor:
+        // TODO
+        break;
+    case ImpRecCandidate::Creditor:
+        // TODO
+        break;
+        // TODO возвраты кредитов
+    /*IncomePlan,
+        ExpensePlan*/
+    default:
+        _fatalError = QObject::tr("Unknown information type (%1) at %2")
+                          .arg(c.type).arg(c.opDT.date().toString());
+    }
+    if (!sqlDups.isEmpty())
+        finder.findDups(sqlDups, idSubcat, amountDelta);
+    return finder;
+}
+
 bool InteractiveFormat::findAccount(HwDatabase &db, ImpRecCandidate& c, QString &accName, int &idAcc)
 {
     if (accName.isEmpty()) {
@@ -360,44 +402,10 @@ void InteractiveFormat::completeDescr(ImpRecCandidate &c, const GenericDatabase:
 bool InteractiveFormat::searchDups(HwDatabase &db, int amountDelta)
 {
     for (ImpRecCandidate& c: candidates) {
-        DupFinder finder(db.sqlDbRef(), c.opDT.date(), c.amount);
-        QString sqlDups = "";
-        int idSubcat = 0;
-        switch (c.type) {
-        case ImpRecCandidate::Unknown:
-            continue;
-        case ImpRecCandidate::Expense:
-            sqlDups = SQL_FIND_EXPENSE_DUP;
-            idSubcat = c.idSubcat;
-            break;
-        case ImpRecCandidate::Income:
-            sqlDups = SQL_FIND_INCOME_DUP;
-            idSubcat = c.idSubcat;
-            break;
-        case ImpRecCandidate::ReceiptStart:
-            // TODO
-            break;
-        case ImpRecCandidate::ReceiptEnd:
-            continue;
-        case ImpRecCandidate::Transfer:
-            sqlDups = SQL_FIND_TRANSFER_DUP;
-            idSubcat = c.idCat;
-            break;
-        case ImpRecCandidate::Debtor:
-            // TODO
-            break;
-        case ImpRecCandidate::Creditor:
-            // TODO
-            break;
-            // TODO возвраты кредитов
-        /*IncomePlan,
-        ExpensePlan*/
-        default:
-            _fatalError = QObject::tr("Unknown information type (%1) at %2")
-                .arg(c.type).arg(c.opDT.date().toString());
+        DupFinder finder = searchDupsForOneCandidate(db, c, amountDelta);
+        if (!_fatalError.isEmpty())
             return false;
-        }
-        if (finder.findDups(sqlDups, idSubcat, amountDelta)>0)
+        if (finder.count()>0)
             c.state = ImpRecCandidate::PossiblyDup;
     }
     return true;

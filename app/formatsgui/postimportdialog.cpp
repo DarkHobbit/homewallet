@@ -37,15 +37,18 @@ PostImportDialog::PostImportDialog(QWidget *parent) :
     ui->tableExpenses->insertAction(0, ui->actAddSubCategory);
     ui->tableExpenses->insertAction(0, ui->actAddDefaultUnit);
     ui->tableExpenses->insertAction(0, ui->actResolveAmbiguity);
+    ui->tableExpenses->insertAction(0, ui->actShowDups);
 
     ui->tableIncomes->insertAction(0, ui->actExpCandState);
     ui->tableIncomes->insertAction(0, ui->actAddAlias);
     ui->tableIncomes->insertAction(0, ui->actAddSubCategory);
     ui->tableIncomes->insertAction(0, ui->actAddDefaultUnit);
     ui->tableIncomes->insertAction(0, ui->actResolveAmbiguity);
+    ui->tableIncomes->insertAction(0, ui->actShowDups);
 
     ui->tableTransfer->insertAction(0, ui->actExpCandState);
     ui->tableTransfer->insertAction(0, ui->actAddAlias);
+    ui->tableTransfer->insertAction(0, ui->actShowDups);
 
     ui->tableUnknown->insertAction(0, ui->actExpCandState);
 
@@ -157,6 +160,7 @@ void PostImportDialog::selectionChanged()
     ui->actAddAlias->setEnabled(c->needAddAlias());
     ui->actResolveAmbiguity->setEnabled(c->state==ImpRecCandidate::AmbiguousSubCategory);
     ui->actAddDefaultUnit->setEnabled(c->unitName.isEmpty());
+    ui->actShowDups->setEnabled(c->state==ImpRecCandidate::PossiblyDup);
 }
 
 void PostImportDialog::checkActiveTab()
@@ -361,6 +365,24 @@ void PostImportDialog::on_actResolveAmbiguity_triggered()
         c->subcatName = c->alias;
         updateView();
     }
+}
+
+void PostImportDialog::on_actShowDups_triggered()
+{
+    checkActiveTab();
+    int r = mappedCurrentRow();
+    ImpRecCandidate* c = activeModel->cand(r);
+    DupFinder finder = intFile->searchDupsForOneCandidate(*db, *c, gd_defaultAmountDelta);
+    if (finder.count()==0)
+        return;
+    HwDatabase::RevDictColl collImp;
+    db->collectRevDict(collImp, "hw_imp_file", "filename");
+    DupSet dupSet;
+    finder.getResults(dupSet, c->catName, c->subcatName, collImp, true);
+    QStringList dupStrings;
+    for (const DupInfo& dup: dupSet.dups)
+        dupStrings << QString("%1:%2:%3").arg(dup.sum).arg(dup.descr).arg(dup.src);
+    QMessageBox::information(0, tr("Candidate duplicates"), dupStrings.join("\n"));
 }
 
 void PostImportDialog::on_cbShowOnlyProblematic_stateChanged(int)

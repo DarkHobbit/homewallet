@@ -58,7 +58,8 @@ struct Duplicates {
 class DupFinder {
 public:
     DupFinder(QSqlDatabase& db, const QDate& _d, int _sum);
-    int findDups(const QString& sqlDups, int idSubCat, int amountDelta);
+    void findDups(const QString& sqlDups, int idSubCat, int amountDelta);
+    int count();
     void getResults(DupSet& dupSet, const QString& catName, const QString& subcatName, const HwDatabase::RevDictColl& collImp, bool showSrc);
 private:
     QDate d;

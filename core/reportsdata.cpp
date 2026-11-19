@@ -88,7 +88,8 @@ bool ReportsData::findOneDuplicatesKind(HwDatabase &db, const QDate &dFrom, cons
             // Table-specific
             int idSubCat = qOrig.value(3).toInt();
             // Search all records with same attributes
-            if (finder.findDups(sqlDups, idSubCat, amountDelta)>1) {
+            finder.findDups(sqlDups, idSubCat, amountDelta);
+            if (finder.count()>1) {
                 DupSet dupSet;
                 finder.getResults(dupSet, collCat[idSubCat],
                     collSubCat.isEmpty() ? "" : collSubCat[idSubCat],

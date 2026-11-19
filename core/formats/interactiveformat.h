@@ -16,6 +16,8 @@
 
 #include <QDateTime>
 #include <QList>
+
+#include "dupdata.h"
 #include "fileformat.h"
 
 struct ImpCandidates;
@@ -105,6 +107,7 @@ public:
     virtual bool isDialogRequired();
     bool analyzeCandidates(HwDatabase &db);
     virtual bool postImport(HwDatabase& db);
+    DupFinder searchDupsForOneCandidate(HwDatabase &db, ImpRecCandidate& c, int amountDelta);
 public:
     ImpCandidates candidates;
 private:
