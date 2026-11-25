@@ -76,6 +76,7 @@ struct ImpRecCandidate
     int amount;
     double quantity;
     QString alias, catName, subcatName, accName, accToName, unitName, currName, descr;
+    bool forceNotDup;
     enum UnitSource {
         FromSource,
         FromAlias,
@@ -86,6 +87,10 @@ struct ImpRecCandidate
     ImpRecCandidate(const QString& _source, const QString& _uid, int _lineNumber, const QDateTime& _opDT);
     bool needAddAlias();
     QStringList ambigCategoriesCandidates(HwDatabase &db);
+
+    friend bool operator==(const ImpRecCandidate& lc, const ImpRecCandidate& rc) {
+        return lc.uid == rc.uid;
+    }
 };
 
 struct ImpCandidates: public QList<ImpRecCandidate>

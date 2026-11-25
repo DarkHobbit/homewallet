@@ -667,17 +667,17 @@ Verified from %1</source>
 <context>
     <name>ImportModelSet</name>
     <message>
-        <location filename="../model/importmodelset.cpp" line="76"/>
+        <location filename="../model/importmodelset.cpp" line="91"/>
         <source>Candidates (all/ready): expenses %1/%2, incomes %3/%4, transfer %5/%6, debit-credit %7/%8, unknown %9</source>
         <translation>Кандидаты (все/готово): расходы %1/%2, доходы %3/%4, переносы %5/%6, долги-кредиты %7/%8, неизвестные %9</translation>
     </message>
     <message>
-        <location filename="../model/importmodelset.cpp" line="83"/>
+        <location filename="../model/importmodelset.cpp" line="98"/>
         <source>Possibly duplicates: expenses %1, incomes %2, transfer %3, debit-credit %4</source>
         <translation>Возможные дубликаты: расходы %1, доходы %2, переносы %3, долги-кредиты %4</translation>
     </message>
     <message>
-        <location filename="../model/importmodelset.cpp" line="87"/>
+        <location filename="../model/importmodelset.cpp" line="102"/>
         <source>Ambiguous subcategories: expenses %1, incomes %2</source>
         <translation>Неоднозначные категории: расходы %1, доходы %2</translation>
     </message>
@@ -1105,11 +1105,21 @@ at record %1 from %2</source>
     </message>
     <message>
         <location filename="../app/formatsgui/postimportdialog.ui" line="207"/>
+        <source>Confirm duplicate</source>
+        <translation>Подтвердить дубликат</translation>
+    </message>
+    <message>
+        <location filename="../app/formatsgui/postimportdialog.ui" line="215"/>
+        <source>Not duplicate</source>
+        <translation>Не дубликат</translation>
+    </message>
+    <message>
+        <location filename="../app/formatsgui/postimportdialog.ui" line="223"/>
         <source>Filter</source>
         <translation>Фильтр</translation>
     </message>
     <message>
-        <location filename="../app/formatsgui/postimportdialog.ui" line="210"/>
+        <location filename="../app/formatsgui/postimportdialog.ui" line="226"/>
         <source>Ctrl+F</source>
         <translation>Ctrl+F</translation>
     </message>
@@ -1118,34 +1128,39 @@ at record %1 from %2</source>
         <translation type="obsolete">Строка %1: строка исходного файла %2, состояние: %3</translation>
     </message>
     <message>
-        <location filename="../app/formatsgui/postimportdialog.cpp" line="216"/>
+        <location filename="../app/formatsgui/postimportdialog.cpp" line="40"/>
+        <source>Duplicates</source>
+        <translation>Дубликаты</translation>
+    </message>
+    <message>
+        <location filename="../app/formatsgui/postimportdialog.cpp" line="229"/>
         <source>Row %1: source line %2%3
 State: %4</source>
         <translation>Запись %1: исходная строка %2%3
 Состояние: %4</translation>
     </message>
     <message>
-        <location filename="../app/formatsgui/postimportdialog.cpp" line="220"/>
+        <location filename="../app/formatsgui/postimportdialog.cpp" line="233"/>
         <source>Category candidates:</source>
         <translation>Кандидаты на категорию:</translation>
     </message>
     <message>
-        <location filename="../app/formatsgui/postimportdialog.cpp" line="273"/>
+        <location filename="../app/formatsgui/postimportdialog.cpp" line="288"/>
         <source>No unknown aliases in this row</source>
         <translation>В этой строке нет неизвестных псевдонимов</translation>
     </message>
     <message>
-        <location filename="../app/formatsgui/postimportdialog.cpp" line="357"/>
+        <location filename="../app/formatsgui/postimportdialog.cpp" line="376"/>
         <source>No ambiguous subcategory at this record</source>
         <translation>У этой записи нет неоднозначной подкатегории</translation>
     </message>
     <message>
-        <location filename="../app/formatsgui/postimportdialog.cpp" line="361"/>
+        <location filename="../app/formatsgui/postimportdialog.cpp" line="380"/>
         <source>Select category</source>
         <translation>Выберите категорию</translation>
     </message>
     <message>
-        <location filename="../app/formatsgui/postimportdialog.cpp" line="385"/>
+        <location filename="../app/formatsgui/postimportdialog.cpp" line="406"/>
         <source>Candidate duplicates</source>
         <translation>Дубликаты кандидата</translation>
     </message>

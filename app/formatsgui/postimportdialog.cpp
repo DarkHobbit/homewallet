@@ -32,23 +32,30 @@ PostImportDialog::PostImportDialog(QWidget *parent) :
     mSet(0), activeModel(0), activeView(0)
 {
     ui->setupUi(this);
+    // Context menus
+    menuDup = new QMenu();
+    menuDup->insertAction(0, ui->actShowDups);
+    menuDup->insertAction(0, ui->actConfirmDup);
+    menuDup->insertAction(0, ui->actNotDup);
+    menuDup->menuAction()->setText(tr("Duplicates"));
+
     ui->tableExpenses->insertAction(0, ui->actExpCandState);
     ui->tableExpenses->insertAction(0, ui->actAddAlias);
     ui->tableExpenses->insertAction(0, ui->actAddSubCategory);
     ui->tableExpenses->insertAction(0, ui->actAddDefaultUnit);
     ui->tableExpenses->insertAction(0, ui->actResolveAmbiguity);
-    ui->tableExpenses->insertAction(0, ui->actShowDups);
+    ui->tableExpenses->insertAction(0, menuDup->menuAction());
 
     ui->tableIncomes->insertAction(0, ui->actExpCandState);
     ui->tableIncomes->insertAction(0, ui->actAddAlias);
     ui->tableIncomes->insertAction(0, ui->actAddSubCategory);
     ui->tableIncomes->insertAction(0, ui->actAddDefaultUnit);
     ui->tableIncomes->insertAction(0, ui->actResolveAmbiguity);
-    ui->tableIncomes->insertAction(0, ui->actShowDups);
+    ui->tableIncomes->insertAction(0, menuDup->menuAction());
 
     ui->tableTransfer->insertAction(0, ui->actExpCandState);
     ui->tableTransfer->insertAction(0, ui->actAddAlias);
-    ui->tableTransfer->insertAction(0, ui->actShowDups);
+    ui->tableTransfer->insertAction(0, menuDup->menuAction());
 
     ui->tableUnknown->insertAction(0, ui->actExpCandState);
 
@@ -59,6 +66,7 @@ PostImportDialog::PostImportDialog(QWidget *parent) :
 
 PostImportDialog::~PostImportDialog()
 {
+    delete menuDup;
     delete ui;
 }
 
@@ -79,6 +87,7 @@ void PostImportDialog::setData(InteractiveFormat* _intFile, const QString& _path
     connect(ui->tableExpenses->selectionModel(), SIGNAL(selectionChanged(QItemSelection,QItemSelection)), this, SLOT(selectionChanged()));
     connect(ui->tableIncomes->selectionModel(), SIGNAL(selectionChanged(QItemSelection,QItemSelection)), this, SLOT(selectionChanged()));
     connect(ui->tableTransfer->selectionModel(), SIGNAL(selectionChanged(QItemSelection,QItemSelection)), this, SLOT(selectionChanged()));
+    connect(ui->tabWidget, SIGNAL(currentChanged(int)), this, SLOT(selectionChanged()));
 
     updateStat();
     ui->btnAddAlias->setShortcut(Qt::Key_Insert);
@@ -147,6 +156,7 @@ void PostImportDialog::selectionChanged()
 
     int r = mappedCurrentRow();
     if (r==-1) {
+        ui->actExpCandState->setEnabled(false);
         ui->btnAddAlias->setEnabled(false);
         ui->actAddAlias->setEnabled(false);
         ui->actResolveAmbiguity->setEnabled(false);
@@ -156,11 +166,12 @@ void PostImportDialog::selectionChanged()
 
     // set actions accessibility
     ImpRecCandidate* c = activeModel->cand(r);
+    ui->actExpCandState->setEnabled(true);
     ui->btnAddAlias->setEnabled(c->needAddAlias());
     ui->actAddAlias->setEnabled(c->needAddAlias());
     ui->actResolveAmbiguity->setEnabled(c->state==ImpRecCandidate::AmbiguousSubCategory);
     ui->actAddDefaultUnit->setEnabled(c->unitName.isEmpty());
-    ui->actShowDups->setEnabled(c->state==ImpRecCandidate::PossiblyDup);
+    menuDup->setEnabled(c->state==ImpRecCandidate::PossiblyDup);
 }
 
 void PostImportDialog::checkActiveTab()
@@ -212,6 +223,8 @@ void PostImportDialog::on_actExpCandState_triggered()
 {
     checkActiveTab();
     int r = mappedCurrentRow();
+    if (r<0)
+        return;
     ImpRecCandidate* c = activeModel->cand(r);
     QString s = tr("Row %1: source line %2\%3\nState: %4")
             .arg(r).arg(c->lineNumber).arg(c->source)
@@ -228,6 +241,8 @@ void PostImportDialog::on_btnAddAlias_clicked()
     QString alS, alHint = "";
     checkActiveTab();
     int r = mappedCurrentRow();
+    if (r<0)
+        return;
     ImpRecCandidate* c = activeModel->cand(r);
     bool isIncome = c->type==ImpRecCandidate::Income;
     switch(c->state) {
@@ -304,6 +319,8 @@ void PostImportDialog::on_actAddDefaultUnit_triggered()
 {
     checkActiveTab();
     int r = mappedCurrentRow();
+    if (r<0)
+        return;
     ImpRecCandidate* c = activeModel->cand(r);
     if (c->subcatName.isEmpty()) {
         QMessageBox::critical(0, S_ERROR, S_ERR_NO_SUBCAT);
@@ -348,6 +365,8 @@ void PostImportDialog::on_actResolveAmbiguity_triggered()
 {
     checkActiveTab();
     int r = mappedCurrentRow();
+    if (r<0)
+        return;
     ImpRecCandidate* c = activeModel->cand(r);
     if (c->type!=ImpRecCandidate::Income && c->type!=ImpRecCandidate::Expense) {
         QMessageBox::critical(0, S_ERROR, S_ERR_NOT_INC_NOT_EXP);
@@ -371,6 +390,8 @@ void PostImportDialog::on_actShowDups_triggered()
 {
     checkActiveTab();
     int r = mappedCurrentRow();
+    if (r<0)
+        return;
     ImpRecCandidate* c = activeModel->cand(r);
     DupFinder finder = intFile->searchDupsForOneCandidate(*db, *c, gd_defaultAmountDelta);
     if (finder.count()==0)
@@ -390,3 +411,28 @@ void PostImportDialog::on_cbShowOnlyProblematic_stateChanged(int)
     mSet->setShowOnlyProblematic(ui->cbShowOnlyProblematic->isChecked());
     mSet->updateModels();
 }
+
+void PostImportDialog::on_actConfirmDup_triggered()
+{
+    checkActiveTab();
+    int r = mappedCurrentRow();
+    if (r<0)
+        return;
+    ImpRecCandidate* c = activeModel->cand(r);
+    intFile->candidates.removeOne(*c);
+    updateView();
+}
+
+
+void PostImportDialog::on_actNotDup_triggered()
+{
+    checkActiveTab();
+    int r = mappedCurrentRow();
+    if (r<0)
+        return;
+    ImpRecCandidate* c = activeModel->cand(r);
+    c->state = ImpRecCandidate::ReadyToImport;
+    c->forceNotDup = true;
+    updateView();
+}
+

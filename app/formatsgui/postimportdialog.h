@@ -14,6 +14,7 @@
 #define POSTIMPORTDIALOG_H
 
 #include <QDialog>
+#include <QMenu>
 #include <QTableView>
 
 #include "hwdatabase.h"
@@ -46,6 +47,7 @@ private:
     ImportCandidatesModel* activeModel;
     QTableView* activeView;
     // End of potentially unsafe pointers
+    QMenu* menuDup;
 
     virtual void showEvent(QShowEvent*);
     void checkActiveTab();
@@ -65,6 +67,8 @@ private slots:
     void on_actResolveAmbiguity_triggered();
     void on_actShowDups_triggered();
     void on_cbShowOnlyProblematic_stateChanged(int);
+    void on_actConfirmDup_triggered();
+    void on_actNotDup_triggered();
 };
 
 #endif // POSTIMPORTDIALOG_H

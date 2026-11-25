@@ -402,6 +402,10 @@ void InteractiveFormat::completeDescr(ImpRecCandidate &c, const GenericDatabase:
 bool InteractiveFormat::searchDups(HwDatabase &db, int amountDelta)
 {
     for (ImpRecCandidate& c: candidates) {
+        if (c.state!=ImpRecCandidate::ReadyToImport)
+            continue;
+        if (c.forceNotDup)
+            continue;
         DupFinder finder = searchDupsForOneCandidate(db, c, amountDelta);
         if (!_fatalError.isEmpty())
             return false;
@@ -422,6 +426,7 @@ ImpRecCandidate::ImpRecCandidate(const QString &_source, const QString &_uid, in
     amount = 0;
     quantity = 0.0;
     alias = catName = subcatName = accName = unitName = currName = descr = "";
+    forceNotDup = false;
     unitSource = FromSource;
 }
 

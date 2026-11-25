@@ -202,6 +202,22 @@
     <enum>QAction::NoRole</enum>
    </property>
   </action>
+  <action name="actConfirmDup">
+   <property name="text">
+    <string>Confirm duplicate</string>
+   </property>
+   <property name="menuRole">
+    <enum>QAction::NoRole</enum>
+   </property>
+  </action>
+  <action name="actNotDup">
+   <property name="text">
+    <string>Not duplicate</string>
+   </property>
+   <property name="menuRole">
+    <enum>QAction::NoRole</enum>
+   </property>
+  </action>
   <action name="actFilter">
    <property name="text">
     <string>Filter</string>

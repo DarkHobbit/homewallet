@@ -14,9 +14,44 @@
 #include "globals.h"
 #include "importmodelset.h"
 
-ImportModelSet::ImportModelSet(ImpCandidates *cands, QObject *parent)
-    :QObject(parent)
+ImportModelSet::ImportModelSet(ImpCandidates *_cands, QObject *parent)
+    :QObject(parent), cands(_cands)
 {
+    // Categorize all candidates
+    //ibuildRefs();
+    // Create models
+    mdlIncome = new ImportCandidatesModel(ImpRecCandidate::Income, refsIncome, refsProbIncome, this);
+    proxyIncome = makeProxy(mdlIncome);
+    mdlExpense = new ImportCandidatesModel(ImpRecCandidate::Expense, refsExpense, refsProbExpense, this);
+    proxyExpense = makeProxy(mdlExpense);
+    mdlTransfer = new ImportCandidatesModel(ImpRecCandidate::Transfer, refsTransfer, refsProbTransfer, this);
+    proxyTransfer = makeProxy(mdlTransfer);
+    mdlDebAndCred = new ImportCandidatesModel(ImpRecCandidate::Debtor, refsDebAndCred, refsProbDebAndCred, this);
+    proxyDebAndCred = makeProxy(mdlDebAndCred);
+    mdlUnknown = new ImportCandidatesModel(ImpRecCandidate::Unknown, refsUnknown, refsUnknown, this);
+    proxyUnknown = makeProxy(mdlUnknown);
+}
+
+void ImportModelSet::setShowOnlyProblematic(bool value)
+{
+    mdlIncome->setShowOnlyProblematic(value);
+    mdlExpense->setShowOnlyProblematic(value);
+    mdlTransfer->setShowOnlyProblematic(value);
+    mdlDebAndCred->setShowOnlyProblematic(value);
+    // mdlUnknown - not need
+}
+
+void ImportModelSet::buildRefs()
+{
+    refsIncome.clear();
+    refsExpense.clear();
+    refsTransfer.clear();
+    refsDebAndCred.clear();
+    refsUnknown.clear();
+    refsProbIncome.clear();
+    refsProbExpense.clear();
+    refsProbTransfer.clear();
+    refsProbDebAndCred.clear();
     // Categorize all candidates
     for (ImpRecCandidate& cand: *cands) {
         bool notReady = cand.state!=ImpRecCandidate::ReadyToImport;
@@ -48,26 +83,6 @@ ImportModelSet::ImportModelSet(ImpCandidates *cands, QObject *parent)
             refsUnknown << &cand;
         }
     }
-    // Create models
-    mdlIncome = new ImportCandidatesModel(ImpRecCandidate::Income, refsIncome, refsProbIncome, this);
-    proxyIncome = makeProxy(mdlIncome);
-    mdlExpense = new ImportCandidatesModel(ImpRecCandidate::Expense, refsExpense, refsProbExpense, this);
-    proxyExpense = makeProxy(mdlExpense);
-    mdlTransfer = new ImportCandidatesModel(ImpRecCandidate::Transfer, refsTransfer, refsProbTransfer, this);
-    proxyTransfer = makeProxy(mdlTransfer);
-    mdlDebAndCred = new ImportCandidatesModel(ImpRecCandidate::Debtor, refsDebAndCred, refsProbDebAndCred, this);
-    proxyDebAndCred = makeProxy(mdlDebAndCred);
-    mdlUnknown = new ImportCandidatesModel(ImpRecCandidate::Unknown, refsUnknown, refsUnknown, this);
-    proxyUnknown = makeProxy(mdlUnknown);
-}
-
-void ImportModelSet::setShowOnlyProblematic(bool value)
-{
-    mdlIncome->setShowOnlyProblematic(value);
-    mdlExpense->setShowOnlyProblematic(value);
-    mdlTransfer->setShowOnlyProblematic(value);
-    mdlDebAndCred->setShowOnlyProblematic(value);
-    // mdlUnknown - not need
 }
 
 QString ImportModelSet::stat()
@@ -111,6 +126,7 @@ QSortFilterProxyModel *ImportModelSet::makeProxy(ImportCandidatesModel *source)
 
 void ImportModelSet::updateModels()
 {
+    buildRefs();
     mdlIncome->update();
     mdlExpense->update();
     mdlTransfer->update();
