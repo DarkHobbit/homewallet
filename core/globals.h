@@ -83,6 +83,7 @@ QObject::tr("Do you really want to move selected records to '%1'?")
 // Actions
 #define S_ACT_ADD QObject::tr("Add")
 #define S_ACT_EDIT QObject::tr("Edit")
+#define S_ACT_ORGANIZER QObject::tr("Organizer")
 // Model item roles
 #define SortStringRole Qt::UserRole
 // Model common column names

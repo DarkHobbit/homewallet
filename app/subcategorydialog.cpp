@@ -12,12 +12,14 @@
  *
  */
 
+#include "categoryorganizerwindow.h"
+#include "globals.h"
+#include "helpers.h"
+#include "hwdatabase.h"
 #include "subcategorydialog.h"
 #include "ui_subcategorydialog.h"
-#include "hwdatabase.h"
-#include "helpers.h"
-#include "globals.h"
 
+#include <QPushButton>
 #include <QSqlQuery>
 #include <QSqlError>
 #include <QMessageBox>
@@ -30,13 +32,19 @@ SubCategoryDialog::SubCategoryDialog(bool isExpense, bool isEdit, HwDatabase* db
     m_isExpense(isExpense),
     m_isEdit(isEdit),
     m_currentId(-1),
-    m_originalCategoryId(-1)
+    m_originalCategoryId(-1),
+    organizerRequested(false)
 {
     ui->setupUi(this);
     // Setup window title based on operation mode and type
     QString action = m_isEdit ? S_ACT_EDIT : S_ACT_ADD;
     QString type = m_isExpense ? tr("Expense Subcategory") : tr("Income Subcategory");
     setWindowTitle(QString("%1 %2").arg(action, type));
+
+    // Organizer call button
+    QPushButton *btnOrganizer = new QPushButton(S_ACT_ORGANIZER);
+    ui->buttonBox->addButton(btnOrganizer, QDialogButtonBox::HelpRole);
+    connect(btnOrganizer, SIGNAL(clicked(bool)), this, SLOT(requestOrganizer()));
 
     loadCategories();
     loadUnits();
@@ -156,6 +164,12 @@ bool SubCategoryDialog::validateInput()
     return true;
 }
 
+void SubCategoryDialog::requestOrganizer()
+{
+    organizerRequested = true;
+    reject();
+}
+
 int SubCategoryDialog::addSubCategory(const QString &defaultName, int parentId)
 {
     // Pre-select category if parentId is provided and positive
@@ -172,8 +186,16 @@ int SubCategoryDialog::addSubCategory(const QString &defaultName, int parentId)
     }
     
     // Execute dialog and check result
-    if (exec() != QDialog::Accepted)
-        return -1;  // User canceled
+    if (exec() != QDialog::Accepted) {
+        if (organizerRequested) {
+            CategoryOrganizerWindow* w = new CategoryOrganizerWindow(m_db, 0);
+            w->setWindowModality(Qt::WindowModal); // else window will not responding
+            w->show();
+            return -2; // TODO if changed
+        }
+        else
+            return -1;  // User canceled
+    }
     
     // Validate input
     if (!validateInput())

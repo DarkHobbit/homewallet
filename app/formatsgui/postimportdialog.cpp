@@ -309,10 +309,11 @@ void PostImportDialog::on_actAddSubCategory_triggered()
     bool isExpense = c->type==ImpRecCandidate::Expense;
     SubCategoryDialog* d = new SubCategoryDialog(isExpense, false, db, 0);
     QString scName = (!c->subcatName.isEmpty()) ? c->subcatName : c->alias;
-    d->addSubCategory(scName);
+    int res = d->addSubCategory(scName);
     delete d;
     // Update candidates and its view
-    updateView();
+    if (res>-1 || res==-2)
+        updateView();
 }
 
 void PostImportDialog::on_actAddDefaultUnit_triggered()

@@ -61,11 +61,14 @@ private:
     bool m_isEdit;               // true - edit mode, false - add mode
     int m_currentId;             // ID of edited record (-1 for new)
     int m_originalCategoryId;    // for duplicate check
+    bool organizerRequested;
 
     void loadCategories();       // load categories from hw_in_cat or hw_ex_cat
     void loadUnits();            // load units from hw_unit
     bool isDuplicate() const;    // check for duplicate (unique pair category_id + name)
     bool validateInput();        // validate input values, show error messages if invalid
+private slots:
+    void requestOrganizer();
 };
 
 #endif // SUBCATEGORYDIALOG_H
