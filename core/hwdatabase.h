@@ -62,9 +62,11 @@ public:
         AliasType aType, int idSrc);
     int aliasId(const QString& pattern, AliasType alType);
     bool collectAliasDescr(StrColl& coll, const QString& valuableFieldName);
+
     // Subject area
     virtual QString fileName();
     void getCounts(int& totalInCount, int& totalExpCount);
+
     // Account, currency, unit
     int addAccount(const QString& name, const QString& descr,
                     const QDateTime& foundation=QDateTime(), const MultiCurrById& startBalance=MultiCurrById());
@@ -80,28 +82,37 @@ public:
     int addCurrencyRateSession(const QDateTime& chDT);
     bool addCurrencyRate(int idSes, int idCur, int idCurDefault,
             const CurrRateDirections& rateDirections, double rate);
+
     // Categories
-    int addIncomeCategory(const QString& name, const QString& descr);
+        int addIncomeCategory(const QString& name, const QString& descr);
     int incomeCategoryId(const QString& name);
     QString incomeCategoryById(int idCat);
     bool deleteIncomeCategory(int idCat);
+
     int addIncomeSubCategory(int idParentCat, const QString& name, const QString& descr, int idDefUnit=-1);
     int incomeSubCategoryId(int idParentCat, const QString& name);
     QString incomeSubCategoryById(int idSubCat);
+    bool editIncomeSubCategory(int idSubCat, const QString& name, const QString& descr, int idDefUnit=-1);
     bool deleteIncomeSubcategory(int idSubCat);
+
     int addExpenseCategory(const QString& name, const QString& descr);
     int expenseCategoryId(const QString& name);
     QString expenseCategoryById(int idCat);
     bool deleteExpenseCategory(int idCat);
+
     int addExpenseSubCategory(int idParentCat, const QString& name, const QString& descr, int idDefUnit=-1);
     int expenseSubCategoryId(int idParentCat, const QString& name);
     QString expenseSubCategoryById(int idSubCat);
-    bool deleteExpenseSubcategory(int idSubCat);
+    bool editExpenseSubCategory(int idSubCat, const QString& name, const QString& descr, int idDefUnit=-1);
+    bool deleteExpenseSubCategory(int idSubCat);
+
     int addTransferType(const QString& name, const QString& descr);
     int transferTypeId(const QString& name);
     bool deleteTransferType(int idTT);
+
     int addCorrespondent(const QString& name, const QString& descr);
     int correspondentId(const QString& name);
+
     // Inc/Exp
     bool addIncomeOp(const QDateTime& opDT, double quantity,
         int amount, int idAcc, int idCur, int idSubcat, int idUnit,

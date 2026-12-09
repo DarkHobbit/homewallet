@@ -237,16 +237,20 @@ void CategoryOrganizerWindow::on_btn_Merge_clicked()
 void CategoryOrganizerWindow::addCategory()
 {
     QString tableName = "", entityName = "";
-    if (curW==ui->tabExpenseCats || curW==ui->tabIncomeCats) {
+    if (curW==ui->tabAccounts) {
+        QMessageBox::information(0, S_INFORM, "UNDER CONSTRUCTION ACC-A");
+    }
+    else if (curW==ui->tabExpenseCats || curW==ui->tabIncomeCats) {
         bool isExpense = curW==ui->tabExpenseCats;
         tableName = isExpense ? "hw_ex_cat" : "hw_in_cat";
-        entityName = isExpense ? tr("expense category") : tr("income category");
+        entityName = isExpense ? S_CK_EXP_CAT : S_CK_INC_CAT;
     }
     else if (curW==ui->tabTransType) {
         tableName = "hw_transfer_type";
-        entityName = tr("transfer type");
+        entityName = S_CK_TRANS_TYPE;
     }
-    // TODO transfer types, etc.
+    else
+        return;
     SimpleDictDialog* d = new SimpleDictDialog(tableName, entityName, false, _db, 0);
     d->addRecord("");
     if (d->result()==QDialog::Accepted) {
@@ -284,7 +288,38 @@ void CategoryOrganizerWindow::on_btn_Edit_clicked()
 {
     checkActiveTree();
     if (!checkSelection()) return;
+    bool dRes = false;
+    const QModelIndex& thisItem = selection.first();
+    int thisId = activeModel->getId(thisItem);
+    bool isExpense = curW==ui->tabExpenseCats;
+
+    if (activeModel->isCategory(thisItem)) {
+        QString tableName = isExpense ? "hw_ex_cat" : "hw_in_cat";
+        QString entityName = isExpense ? S_CK_EXP_CAT : S_CK_INC_CAT;
+        SimpleDictDialog* d = new SimpleDictDialog(tableName, entityName, true, _db, 0);
+        dRes = d->editRecord(thisId);
+        delete d;
+    }
+    else if (activeModel->isSubcategory(thisItem)) {
+        if (curW==ui->tabAccounts) {
+            QMessageBox::information(0, S_INFORM, "UNDER CONSTRUCTION ACC-E");
+        }
+        else if (curW==ui->tabTransType) {
+            SimpleDictDialog* d = new SimpleDictDialog("hw_transfer_type", S_CK_TRANS_TYPE, true, _db, 0);
+            dRes = d->editRecord(thisId);
+            delete d;
+        }
+        else { // Income or Expense
+            SubCategoryDialog* d = new SubCategoryDialog(isExpense, true, _db, 0);
+            dRes = d->editSubCategory(thisId);
+            delete d;
+        }
+    }
     // TODO
+    if (dRes) {
+        activeModel->refresh();
+        oppositeModel->refresh();
+    }
 }
 
 void CategoryOrganizerWindow::on_btn_Delete_clicked()

@@ -54,7 +54,7 @@ bool CategoryHierModel::removeByIndex(const QModelIndex& indexToRemove)
         if (isC)
             res = m_db->deleteExpenseCategory(idToRemove);
         else if (isS)
-            res = m_db->deleteExpenseSubcategory(idToRemove);
+            res = m_db->deleteExpenseSubCategory(idToRemove);
     }
     else {
         if (isC)

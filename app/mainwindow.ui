@@ -470,6 +470,9 @@
    <property name="text">
     <string>Category &amp;Organizer</string>
    </property>
+   <property name="shortcut">
+    <string>Alt+O</string>
+   </property>
   </action>
  </widget>
  <layoutdefault spacing="6" margin="11"/>

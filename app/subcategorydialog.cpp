@@ -222,3 +222,33 @@ int SubCategoryDialog::addSubCategory(const QString &defaultName, int parentId)
     
     return newId;
 }
+
+bool SubCategoryDialog::editSubCategory(int subcatId)
+{
+    QString tableName = m_isExpense ? "hw_ex_subcat" : "hw_in_subcat";
+    QString idFieldName = m_isExpense ? "id_ecat" : "id_icat";
+    QSqlQuery q(m_db->sqlDbRef());
+    auto sql = QString("select %1, name, descr, id_un_default from %2 where id=%3")
+                   .arg(idFieldName).arg(tableName).arg(subcatId);
+    GUI_DB_CHK_BOOL(q.prepare(sql), q)
+    GUI_DB_CHK_BOOL(q.exec(), q)
+    q.first();
+    // Parent
+    int parentId = q.value(0).toInt();
+    int parentIndex = ui->comboCategory->findData(parentId);
+    if (parentIndex >= 0)
+        ui->comboCategory->setCurrentIndex(parentIndex);
+    ui->comboCategory->setEnabled(false);
+    // This
+    setEditData(subcatId, parentId, q.value(1).toString(),
+                q.value(2).toString(), q.value(3).toInt());
+    // Execute dialog and check result
+    if (exec() != QDialog::Accepted)
+        return false;
+    // Apply
+    if (m_isExpense)
+        m_db->editExpenseSubCategory(subcatId, getName(), getDescription(), getDefaultUnitId());
+    else
+        m_db->editIncomeSubCategory(subcatId, getName(), getDescription(), getDefaultUnitId());
+    return true;
+}

@@ -47,6 +47,9 @@ public:
     // If defaultName is provided, it will be pre-filled in the name field
     // Returns ID of added record or -1 on error or cancellation
     int addRecord(const QString &defaultName = QString());
+    // Edit record to database
+    // Returns false on error or cancellation
+    bool editRecord(int id);
 
 private:
     Ui::SimpleDictDialog *ui;

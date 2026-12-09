@@ -506,6 +506,19 @@ QString HwDatabase::incomeSubCategoryById(int idSubCat)
     return dictName(sqlSel);
 }
 
+bool HwDatabase::editIncomeSubCategory(int idSubCat, const QString &name, const QString &descr, int idDefUnit)
+{
+    QSqlQuery sqlUpd(sqlDb);
+    if (!prepQuery(sqlUpd,
+                   "update hw_in_subcat set name=:name, descr=:descr, id_un_default=:id_un_default where id=:id"))
+        return false;
+    sqlUpd.bindValue(":id", idSubCat);
+    sqlUpd.bindValue(":name", name);
+    sqlUpd.bindValue(":descr", descr);
+    sqlUpd.bindValue(":id_un_default", idOrNull(idDefUnit));
+    return execQuery(sqlUpd);
+}
+
 bool HwDatabase::deleteIncomeSubcategory(int idSubCat)
 {
     return deleteRecIfEmpty(idSubCat,
@@ -612,7 +625,20 @@ QString HwDatabase::expenseSubCategoryById(int idSubCat)
     return dictName(sqlSel);
 }
 
-bool HwDatabase::deleteExpenseSubcategory(int idSubCat)
+bool HwDatabase::editExpenseSubCategory(int idSubCat, const QString &name, const QString &descr, int idDefUnit)
+{
+    QSqlQuery sqlUpd(sqlDb);
+    if (!prepQuery(sqlUpd,
+        "update hw_ex_subcat set name=:name, descr=:descr, id_un_default=:id_un_default where id=:id"))
+        return false;
+    sqlUpd.bindValue(":id", idSubCat);
+    sqlUpd.bindValue(":name", name);
+    sqlUpd.bindValue(":descr", descr);
+    sqlUpd.bindValue(":id_un_default", idOrNull(idDefUnit));
+    return execQuery(sqlUpd);
+}
+
+bool HwDatabase::deleteExpenseSubCategory(int idSubCat)
 {
     return deleteRecIfEmpty(idSubCat,
         "select count(id) from hw_ex_op where id_esubcat=:id",

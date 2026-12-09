@@ -35,7 +35,14 @@
             return; \
     } \
 }
-
+#define GUI_DB_CHK_BOOL(action, q) \
+{ \
+        if (!(action)) \
+    { \
+            QMessageBox::critical(0, S_ERROR, q.lastError().text()); \
+            return false; \
+    } \
+}
 
 QStringList getListItems(QListWidget* list);
 void fillComboByDict(QComboBox* combo, GenericDatabase::DictColl coll, bool addAllItem);

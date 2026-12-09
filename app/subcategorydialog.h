@@ -53,6 +53,7 @@ public:
     // If parentId > 0, the corresponding category will be pre-selected in the combo box
     // Returns ID of added record or -1 on error or cancellation
     int addSubCategory(const QString &defaultName = QString(), int parentId = -1);
+    bool editSubCategory(int subcatId);
 
 private:
     Ui::SubCategoryDialog *ui;
