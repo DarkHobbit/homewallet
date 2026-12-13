@@ -60,6 +60,18 @@
     </message>
 </context>
 <context>
+    <name>AccountDialog</name>
+    <message>
+        <source>Opened</source>
+        <translation type="vanished">Открыт</translation>
+    </message>
+    <message>
+        <location filename="../app/accountdialog.cpp" line="79"/>
+        <source>Balance item with history can&apos;t be removed</source>
+        <translation>Записи баланса с историей удалять нельзя</translation>
+    </message>
+</context>
+<context>
     <name>AccountHierModel</name>
     <message>
         <location filename="../model/accounthiermodel.cpp" line="538"/>
@@ -340,47 +352,52 @@ Amount: %3</source>
         <translation>Добавить...</translation>
     </message>
     <message>
-        <location filename="../app/categoryorganizerwindow.ui" line="192"/>
+        <location filename="../app/categoryorganizerwindow.ui" line="182"/>
+        <source>Ins</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../app/categoryorganizerwindow.ui" line="195"/>
         <source>Edit...</source>
         <translation>Редактировать...</translation>
     </message>
     <message>
-        <location filename="../app/categoryorganizerwindow.ui" line="209"/>
+        <location filename="../app/categoryorganizerwindow.ui" line="212"/>
         <source>Delete...</source>
         <translation>Удалить...</translation>
     </message>
     <message>
-        <location filename="../app/categoryorganizerwindow.ui" line="220"/>
+        <location filename="../app/categoryorganizerwindow.ui" line="223"/>
         <source>Refresh</source>
         <translation>Обновить</translation>
     </message>
     <message>
-        <location filename="../app/categoryorganizerwindow.ui" line="229"/>
+        <location filename="../app/categoryorganizerwindow.ui" line="232"/>
         <source>Filter</source>
         <translation>Фильтр</translation>
     </message>
     <message>
-        <location filename="../app/categoryorganizerwindow.ui" line="232"/>
+        <location filename="../app/categoryorganizerwindow.ui" line="235"/>
         <source>Ctrl+F</source>
         <translation>Ctrl+F</translation>
     </message>
     <message>
-        <location filename="../app/categoryorganizerwindow.ui" line="237"/>
+        <location filename="../app/categoryorganizerwindow.ui" line="240"/>
         <source>...category</source>
         <translation>...категорию</translation>
     </message>
     <message>
-        <location filename="../app/categoryorganizerwindow.ui" line="240"/>
+        <location filename="../app/categoryorganizerwindow.ui" line="243"/>
         <source>Alt+C</source>
         <translation>Alt+C</translation>
     </message>
     <message>
-        <location filename="../app/categoryorganizerwindow.ui" line="245"/>
+        <location filename="../app/categoryorganizerwindow.ui" line="248"/>
         <source>...subcategory</source>
         <translation>...подкатегорию</translation>
     </message>
     <message>
-        <location filename="../app/categoryorganizerwindow.ui" line="248"/>
+        <location filename="../app/categoryorganizerwindow.ui" line="251"/>
         <source>Alt+S</source>
         <translation>Alt+S</translation>
     </message>
@@ -1831,181 +1848,186 @@ at record %1 from %2</source>
     </message>
     <message>
         <location filename="../core/globals.h" line="84"/>
+        <source>account</source>
+        <translation>счёт</translation>
+    </message>
+    <message>
+        <location filename="../core/globals.h" line="85"/>
         <source>expense category</source>
         <translation>категорию расходов</translation>
     </message>
     <message>
-        <location filename="../core/globals.h" line="85"/>
+        <location filename="../core/globals.h" line="86"/>
         <source>income category</source>
         <translation>категорию доходов</translation>
     </message>
     <message>
-        <location filename="../core/globals.h" line="86"/>
+        <location filename="../core/globals.h" line="87"/>
         <source>transfer type</source>
         <translation>тип переноса</translation>
     </message>
     <message>
-        <location filename="../core/globals.h" line="88"/>
+        <location filename="../core/globals.h" line="89"/>
         <source>Add</source>
         <translation>Добавить</translation>
     </message>
     <message>
-        <location filename="../core/globals.h" line="89"/>
+        <location filename="../core/globals.h" line="90"/>
         <source>Edit</source>
         <translation>Изменить</translation>
     </message>
     <message>
-        <location filename="../core/globals.h" line="90"/>
+        <location filename="../core/globals.h" line="91"/>
         <source>Organizer</source>
         <translation>Организатор</translation>
     </message>
     <message>
-        <location filename="../core/globals.h" line="94"/>
+        <location filename="../core/globals.h" line="95"/>
         <source>Date</source>
         <translation>Дата</translation>
     </message>
     <message>
-        <location filename="../core/globals.h" line="95"/>
+        <location filename="../core/globals.h" line="96"/>
         <source>#</source>
         <translation>№</translation>
     </message>
     <message>
-        <location filename="../core/globals.h" line="96"/>
+        <location filename="../core/globals.h" line="97"/>
         <source>Name</source>
         <translation>Имя</translation>
     </message>
     <message>
-        <location filename="../core/globals.h" line="97"/>
+        <location filename="../core/globals.h" line="98"/>
         <source>Sh.name</source>
         <translation>Кр.имя</translation>
     </message>
     <message>
-        <location filename="../core/globals.h" line="98"/>
+        <location filename="../core/globals.h" line="99"/>
         <source>Category</source>
         <translation>Категория</translation>
     </message>
     <message>
-        <location filename="../core/globals.h" line="99"/>
+        <location filename="../core/globals.h" line="100"/>
         <source>Subcategory</source>
         <translation>Подкатегория</translation>
     </message>
     <message>
-        <location filename="../core/globals.h" line="100"/>
+        <location filename="../core/globals.h" line="101"/>
         <source>Qty.</source>
         <translation>Кол-во</translation>
     </message>
     <message>
-        <location filename="../core/globals.h" line="101"/>
+        <location filename="../core/globals.h" line="102"/>
         <source>Unit</source>
         <translation>Ед.</translation>
     </message>
     <message>
-        <location filename="../core/globals.h" line="102"/>
+        <location filename="../core/globals.h" line="103"/>
         <source>Sum</source>
         <translation>Сумма</translation>
     </message>
     <message>
-        <location filename="../core/globals.h" line="103"/>
+        <location filename="../core/globals.h" line="104"/>
         <source>Cur.</source>
         <translation>В.</translation>
     </message>
     <message>
-        <location filename="../core/globals.h" line="104"/>
+        <location filename="../core/globals.h" line="105"/>
         <source>Account</source>
         <translation>Счёт</translation>
     </message>
     <message>
-        <location filename="../core/globals.h" line="105"/>
+        <location filename="../core/globals.h" line="106"/>
         <source>At.</source>
         <translation>★</translation>
     </message>
     <message>
-        <location filename="../core/globals.h" line="106"/>
+        <location filename="../core/globals.h" line="107"/>
         <source>Description</source>
         <translation>Описание</translation>
     </message>
     <message>
-        <location filename="../core/globals.h" line="107"/>
+        <location filename="../core/globals.h" line="108"/>
         <source>Records</source>
         <translation>Записей</translation>
     </message>
     <message>
-        <location filename="../core/globals.h" line="109"/>
+        <location filename="../core/globals.h" line="110"/>
         <source>From</source>
         <translation>Откуда</translation>
     </message>
     <message>
-        <location filename="../core/globals.h" line="110"/>
+        <location filename="../core/globals.h" line="111"/>
         <source>To</source>
         <translation>Куда</translation>
     </message>
     <message>
-        <location filename="../core/globals.h" line="112"/>
+        <location filename="../core/globals.h" line="113"/>
         <source>Close date</source>
         <translation>Дата пог.</translation>
     </message>
     <message>
-        <location filename="../core/globals.h" line="113"/>
+        <location filename="../core/globals.h" line="114"/>
         <source>Remind date</source>
         <translation>Дата нап.</translation>
     </message>
     <message>
-        <location filename="../core/globals.h" line="114"/>
+        <location filename="../core/globals.h" line="115"/>
         <source>Debtor</source>
         <translation>Должник</translation>
     </message>
     <message>
-        <location filename="../core/globals.h" line="115"/>
+        <location filename="../core/globals.h" line="116"/>
         <source>Creditor</source>
         <translation>Кредитор</translation>
     </message>
     <message>
-        <location filename="../core/globals.h" line="116"/>
+        <location filename="../core/globals.h" line="117"/>
         <source>Down pay</source>
         <translation>Нач.пл.</translation>
     </message>
     <message>
-        <location filename="../core/globals.h" line="117"/>
+        <location filename="../core/globals.h" line="118"/>
         <source>Moneyback</source>
         <translation>Возвращено</translation>
     </message>
     <message>
-        <location filename="../core/globals.h" line="118"/>
+        <location filename="../core/globals.h" line="119"/>
         <source>Remaining</source>
         <translation>Осталось</translation>
     </message>
     <message>
-        <location filename="../core/globals.h" line="119"/>
+        <location filename="../core/globals.h" line="120"/>
         <source>Rate</source>
         <translation>Ставка</translation>
     </message>
     <message>
-        <location filename="../core/globals.h" line="120"/>
+        <location filename="../core/globals.h" line="121"/>
         <source>Period</source>
         <translation>Период</translation>
     </message>
     <message>
-        <location filename="../core/globals.h" line="121"/>
+        <location filename="../core/globals.h" line="122"/>
         <source>Closed</source>
         <translation>Закр.</translation>
     </message>
     <message>
-        <location filename="../core/globals.h" line="123"/>
+        <location filename="../core/globals.h" line="124"/>
         <source>Source</source>
         <translation>Источник</translation>
     </message>
     <message>
-        <location filename="../core/globals.h" line="124"/>
+        <location filename="../core/globals.h" line="125"/>
         <source>Alias</source>
         <translation>Псевдоним</translation>
     </message>
     <message>
-        <location filename="../core/globals.h" line="126"/>
+        <location filename="../core/globals.h" line="127"/>
         <source>&lt;All&gt;</source>
         <translation>&lt;Все&gt;</translation>
     </message>
     <message>
-        <location filename="../core/globals.h" line="127"/>
+        <location filename="../core/globals.h" line="128"/>
         <source>Other</source>
         <translation>Прочее</translation>
     </message>
@@ -2330,6 +2352,11 @@ act. amount deleted %5, existing %6)</source>
         <source>Unknown information type (%1) at %2</source>
         <translation>Неизвестный тип информации (%1) от %2</translation>
     </message>
+    <message>
+        <location filename="../app/accountdialog.cpp" line="28"/>
+        <source>Opened</source>
+        <translation>Открыт</translation>
+    </message>
 </context>
 <context>
     <name>QuaGzipFile</name>
@@ -2590,12 +2617,12 @@ act. amount deleted %5, existing %6)</source>
         <translation>Описание</translation>
     </message>
     <message>
-        <location filename="../app/simpledictdialog.cpp" line="94"/>
+        <location filename="../app/simpledictdialog.cpp" line="95"/>
         <source>Record with this name already exists in %1.</source>
         <translation>Такая запись уже есть в %1</translation>
     </message>
     <message>
-        <location filename="../app/simpledictdialog.cpp" line="125"/>
+        <location filename="../app/simpledictdialog.cpp" line="126"/>
         <source>Failed to add record to %1.</source>
         <translation>Ошибка добавления записи в %1</translation>
     </message>

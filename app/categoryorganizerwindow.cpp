@@ -16,12 +16,15 @@
 #include <QKeyEvent>
 #include <QMessageBox>
 
+#include "accountdialog.h"
 #include "categoryorganizerwindow.h"
 #include "globals.h"
 #include "hierfilterproxymodel.h"
+#include "miscdialogs.h"
 #include "simpledictdialog.h"
 #include "subcategorydialog.h"
 #include "ui_categoryorganizerwindow.h"
+#include "ui_simpledictdialog.h"
 
 CategoryOrganizerWindow::CategoryOrganizerWindow(HwDatabase* db,  QWidget *parent)
     : QWidget(parent), SelecTablesPair()
@@ -236,25 +239,25 @@ void CategoryOrganizerWindow::on_btn_Merge_clicked()
 
 void CategoryOrganizerWindow::addCategory()
 {
-    QString tableName = "", entityName = "";
     if (curW==ui->tabAccounts) {
-        QMessageBox::information(0, S_INFORM, "UNDER CONSTRUCTION ACC-A");
+        QMessageBox::information(0, S_INFORM, "UNDER CONSTRUCTION: Account adding still not implemented");
+        AccountDialog* d = new AccountDialog(false, _db, 0);
+        d->addRecord();
+        delete d;
+        return;
     }
-    else if (curW==ui->tabExpenseCats || curW==ui->tabIncomeCats) {
+    SimpleDictDialog* d = nullptr;
+    if (curW==ui->tabExpenseCats || curW==ui->tabIncomeCats) {
         bool isExpense = curW==ui->tabExpenseCats;
-        tableName = isExpense ? "hw_ex_cat" : "hw_in_cat";
-        entityName = isExpense ? S_CK_EXP_CAT : S_CK_INC_CAT;
+        d = createIncExpCategoryDialog(isExpense, false, _db, 0);
     }
     else if (curW==ui->tabTransType) {
-        tableName = "hw_transfer_type";
-        entityName = S_CK_TRANS_TYPE;
+        d = createTransferTypeDialog(false, _db, 0);
     }
     else
         return;
-    SimpleDictDialog* d = new SimpleDictDialog(tableName, entityName, false, _db, 0);
     d->addRecord("");
     if (d->result()==QDialog::Accepted) {
-        // TODO
         activeModel->refresh();
         oppositeModel->refresh();
     }
@@ -294,18 +297,17 @@ void CategoryOrganizerWindow::on_btn_Edit_clicked()
     bool isExpense = curW==ui->tabExpenseCats;
 
     if (activeModel->isCategory(thisItem)) {
-        QString tableName = isExpense ? "hw_ex_cat" : "hw_in_cat";
-        QString entityName = isExpense ? S_CK_EXP_CAT : S_CK_INC_CAT;
-        SimpleDictDialog* d = new SimpleDictDialog(tableName, entityName, true, _db, 0);
+        SimpleDictDialog* d = createIncExpCategoryDialog(isExpense, true, _db, 0);
         dRes = d->editRecord(thisId);
         delete d;
     }
     else if (activeModel->isSubcategory(thisItem)) {
         if (curW==ui->tabAccounts) {
-            QMessageBox::information(0, S_INFORM, "UNDER CONSTRUCTION ACC-E");
+            QMessageBox::information(0, S_INFORM, "UNDER CONSTRUCTION: Account editing still not implemented");
+            // AccountDialog::editRecord()
         }
         else if (curW==ui->tabTransType) {
-            SimpleDictDialog* d = new SimpleDictDialog("hw_transfer_type", S_CK_TRANS_TYPE, true, _db, 0);
+            SimpleDictDialog* d = createTransferTypeDialog(true, _db, 0);
             dRes = d->editRecord(thisId);
             delete d;
         }

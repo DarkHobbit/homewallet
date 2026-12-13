@@ -144,4 +144,5 @@ bool SimpleDictDialog::editRecord(int id)
         QString("update %1 set name='%2', descr='%3' where id=%4")
             .arg(m_tableName).arg(getName())
             .arg(getDescription()).arg(id));
+    return true;
 }

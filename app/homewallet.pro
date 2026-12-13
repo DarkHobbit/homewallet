@@ -31,6 +31,7 @@ TEMPLATE = app
 
 SOURCES += \
     aboutdialog.cpp \
+    accountdialog.cpp \
     aliasdialog.cpp \
     categoryorganizerwindow.cpp \
     currencywindow.cpp \
@@ -41,6 +42,7 @@ SOURCES += \
     logwindow.cpp \
     main.cpp \
     mainwindow.cpp \
+    miscdialogs.cpp \
     progresswindow.cpp \
     reports.cpp \
     settingsdialog.cpp \
@@ -52,6 +54,7 @@ SOURCES += \
 
 HEADERS  += \
     aboutdialog.h \
+    accountdialog.h \
     aliasdialog.h \
     categoryorganizerwindow.h \
     currencywindow.h \
@@ -61,6 +64,7 @@ HEADERS  += \
     languageselectdialog.h \
     logwindow.h \
     mainwindow.h \
+    miscdialogs.h \
     progresswindow.h \
     reports.h \
     settingsdialog.h \

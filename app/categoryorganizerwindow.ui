@@ -178,6 +178,9 @@
         <iconset resource="homewallet.qrc">
          <normaloff>:/img/32x32/add_32x32.png</normaloff>:/img/32x32/add_32x32.png</iconset>
        </property>
+       <property name="shortcut">
+        <string>Ins</string>
+       </property>
       </widget>
      </item>
      <item>

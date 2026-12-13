@@ -29,6 +29,7 @@ class SimpleDictDialog : public QDialog
     Q_OBJECT
 
 public:
+    Ui::SimpleDictDialog *ui;
     // tableName - name of dictionary table with columns: id, name, descr
     // isEdit = true -> edit existing record, false -> add new record
     // db - pointer to HwDatabase object (cannot be nullptr)
@@ -51,12 +52,13 @@ public:
     // Returns false on error or cancellation
     bool editRecord(int id);
 
-private:
-    Ui::SimpleDictDialog *ui;
+protected:
     HwDatabase* m_db;            // pointer to database object (not owner)
-    QString m_tableName;         // name of dictionary table
     bool m_isEdit;               // true - edit mode, false - add mode
     int m_currentId;             // ID of edited record (-1 for new)
+
+private:
+    QString m_tableName;         // name of dictionary table
 
     bool isDuplicate() const;    // check for duplicate (unique name)
     bool validateInput();        // validate input values, show error messages if invalid
