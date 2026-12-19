@@ -204,13 +204,28 @@ void MainWindow::updateViews()
     }
     resizeViews();
     // Status bar
-    int totalInCount, totalExpCount;
-    db.getCounts(totalInCount, totalExpCount);
-    lbCounts->setText(tr("Expenses: %1 (%2) Incomes: %3 (%4)")
-        .arg(mdlExpenses->rowCount())
-        .arg(totalExpCount)
-        .arg(mdlIncomes->rowCount())
-        .arg(totalInCount));
+    int totalInCount, totalExpCount, totalTrCount, totalExchCount, totalLendCount, totalBorrowCount;
+    bool res = db.getCounts(totalInCount, totalExpCount, totalTrCount, totalExchCount, totalLendCount, totalBorrowCount);
+    if (res)
+        lbCounts->setText(
+            tr("Expenses: %1 (%2) Incomes: %3 (%4) Transfers: %5 (%6) Exchanges: %7 (%8)")
+            .arg(mdlExpenses->rowCount())
+            .arg(totalExpCount)
+            .arg(mdlIncomes->rowCount())
+            .arg(totalInCount)
+            .arg(mdlTransfer->rowCount())
+            .arg(totalTrCount)
+            .arg(mdlCurrConv->rowCount())
+            .arg(totalExchCount)
+            + " " +
+            tr("Lend to: %1 (%2) Borrow from: %3 (%4)")
+            .arg(mdlLend->rowCount())
+            .arg(totalLendCount)
+            .arg(mdlBorrow->rowCount())
+            .arg(totalBorrowCount)
+            );
+    else
+        lbCounts->setText(db.lastError());
 }
 
 void MainWindow::resizeViews()

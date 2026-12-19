@@ -65,7 +65,7 @@ public:
 
     // Subject area
     virtual QString fileName();
-    void getCounts(int& totalInCount, int& totalExpCount);
+    bool getCounts(int& totalInCount, int& totalExpCount, int &totalTrCount, int &totalExchCount, int &totalLendCount, int &totalBorrowCount);
 
     // Account, currency, unit
     int addAccount(const QString& name, const QString& descr,

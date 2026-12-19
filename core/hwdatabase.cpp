@@ -34,17 +34,16 @@ QString HwDatabase::fileName()
     return "homewallet.sqlite";
 }
 
-void HwDatabase::getCounts(int &totalInCount, int &totalExpCount)
+bool HwDatabase::getCounts(int &totalInCount, int &totalExpCount, int &totalTrCount, int &totalExchCount, int &totalLendCount, int &totalBorrowCount)
 {
-    QSqlQuery q(sqlDb);
-    q.prepare("select count(id) from hw_in_op");
-    q.exec();
-    q.first();
-    totalInCount = q.value(0).toInt();
-    q.prepare("select count(id) from hw_ex_op");
-    q.exec();
-    q.first();
-    totalExpCount = q.value(0).toInt();
+    bool ok = true; // Chained call
+    totalInCount = execOneIntQuery("select count(id) from hw_in_op", &ok);
+    totalExpCount = execOneIntQuery("select count(id) from hw_ex_op", &ok);
+    totalTrCount = execOneIntQuery("select count(id) from hw_transfer", &ok);
+    totalExchCount = execOneIntQuery("select count(id) from hw_curr_exch", &ok);
+    totalLendCount = execOneIntQuery("select count(id) from hw_credit where is_lend=1", &ok);
+    totalBorrowCount = execOneIntQuery("select count(id) from hw_credit where is_lend=0", &ok);
+    return ok;
 }
 
 HwDatabase::DBFileState HwDatabase::test(const QString &dir)
