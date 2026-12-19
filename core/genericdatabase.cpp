@@ -310,6 +310,42 @@ bool GenericDatabase::execSimpleQuery(const QString &sql)
     return execQuery(q);
 }
 
+QVariant GenericDatabase::execOneValueQuery(const QString &sql, bool *ok)
+{
+    if (ok)
+        if (!(*ok))
+            return -1;
+    QSqlQuery q(sqlDbRef());
+    if (!prepQuery(q, sql)) {
+        if (ok)
+            *ok = false;
+        return -1;
+    }
+    if (!execQuery(q)) {
+        if (ok)
+            *ok = false;
+        return -1;
+    }
+    if (!q.first()) {
+        if (ok)
+            *ok = false;
+        return -1;
+    }
+    if (ok)
+        *ok = true;
+    return q.value(0);
+}
+
+int GenericDatabase::execOneIntQuery(const QString &sql, bool *ok)
+{
+    return execOneValueQuery(sql, ok).toInt();
+}
+
+QString GenericDatabase::execOneStringQuery(const QString &sql, bool *ok)
+{
+    return execOneValueQuery(sql, ok).toString();
+}
+
 bool GenericDatabase::deleteRecIfEmpty(int id, const QString &countSql, const QString &deleteSql, const QString& auxDeleteSql)
 {
     QSqlQuery qC(sqlDbRef());

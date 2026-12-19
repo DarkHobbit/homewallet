@@ -51,6 +51,9 @@ public:
     bool prepQuery(QSqlQuery& q, const QString& sql);
     bool execQuery(QSqlQuery& q);
     bool execSimpleQuery(const QString& sql);
+    QVariant execOneValueQuery(const QString& sql, bool* ok = nullptr);
+    int execOneIntQuery(const QString& sql, bool* ok = nullptr);
+    QString execOneStringQuery(const QString& sql, bool* ok = nullptr);
     bool deleteRecIfEmpty(int id, const QString& countSql, const QString& deleteSql, const QString& auxDeleteSql);
     bool checkForMultiEmpty(int id, const QStringList& countSqls);
     bool collectDict(DictColl& coll, const QString& tableName,
