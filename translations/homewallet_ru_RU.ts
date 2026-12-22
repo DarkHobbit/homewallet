@@ -1098,52 +1098,57 @@ at record %1 from %2</source>
     </message>
     <message>
         <location filename="../app/formatsgui/postimportdialog.ui" line="140"/>
-        <location filename="../app/formatsgui/postimportdialog.ui" line="167"/>
+        <location filename="../app/formatsgui/postimportdialog.ui" line="174"/>
         <source>Add alias</source>
         <translation>Добавить псевдоним</translation>
     </message>
     <message>
-        <location filename="../app/formatsgui/postimportdialog.ui" line="159"/>
+        <location filename="../app/formatsgui/postimportdialog.ui" line="147"/>
+        <source>Organizer</source>
+        <translation>Организатор</translation>
+    </message>
+    <message>
+        <location filename="../app/formatsgui/postimportdialog.ui" line="166"/>
         <source>State</source>
         <translation>Состояние</translation>
     </message>
     <message>
-        <location filename="../app/formatsgui/postimportdialog.ui" line="175"/>
+        <location filename="../app/formatsgui/postimportdialog.ui" line="182"/>
         <source>Add subcategory</source>
         <translation>Добавить подкатегорию</translation>
     </message>
     <message>
-        <location filename="../app/formatsgui/postimportdialog.ui" line="183"/>
+        <location filename="../app/formatsgui/postimportdialog.ui" line="190"/>
         <source>Add default unit</source>
         <translation>Добавить единицу измерения по умолчанию</translation>
     </message>
     <message>
-        <location filename="../app/formatsgui/postimportdialog.ui" line="191"/>
+        <location filename="../app/formatsgui/postimportdialog.ui" line="198"/>
         <source>Resolve ambiguity</source>
         <translation>Разрешить неоднозначность</translation>
     </message>
     <message>
-        <location filename="../app/formatsgui/postimportdialog.ui" line="199"/>
+        <location filename="../app/formatsgui/postimportdialog.ui" line="206"/>
         <source>Show duplicates</source>
         <translation>Показать дубликаты</translation>
     </message>
     <message>
-        <location filename="../app/formatsgui/postimportdialog.ui" line="207"/>
+        <location filename="../app/formatsgui/postimportdialog.ui" line="214"/>
         <source>Confirm duplicate</source>
         <translation>Подтвердить дубликат</translation>
     </message>
     <message>
-        <location filename="../app/formatsgui/postimportdialog.ui" line="215"/>
+        <location filename="../app/formatsgui/postimportdialog.ui" line="222"/>
         <source>Not duplicate</source>
         <translation>Не дубликат</translation>
     </message>
     <message>
-        <location filename="../app/formatsgui/postimportdialog.ui" line="223"/>
+        <location filename="../app/formatsgui/postimportdialog.ui" line="230"/>
         <source>Filter</source>
         <translation>Фильтр</translation>
     </message>
     <message>
-        <location filename="../app/formatsgui/postimportdialog.ui" line="226"/>
+        <location filename="../app/formatsgui/postimportdialog.ui" line="233"/>
         <source>Ctrl+F</source>
         <translation>Ctrl+F</translation>
     </message>
@@ -1152,39 +1157,39 @@ at record %1 from %2</source>
         <translation type="obsolete">Строка %1: строка исходного файла %2, состояние: %3</translation>
     </message>
     <message>
-        <location filename="../app/formatsgui/postimportdialog.cpp" line="40"/>
+        <location filename="../app/formatsgui/postimportdialog.cpp" line="41"/>
         <source>Duplicates</source>
         <translation>Дубликаты</translation>
     </message>
     <message>
-        <location filename="../app/formatsgui/postimportdialog.cpp" line="229"/>
+        <location filename="../app/formatsgui/postimportdialog.cpp" line="230"/>
         <source>Row %1: source line %2%3
 State: %4</source>
         <translation>Запись %1: исходная строка %2%3
 Состояние: %4</translation>
     </message>
     <message>
-        <location filename="../app/formatsgui/postimportdialog.cpp" line="233"/>
+        <location filename="../app/formatsgui/postimportdialog.cpp" line="234"/>
         <source>Category candidates:</source>
         <translation>Кандидаты на категорию:</translation>
     </message>
     <message>
-        <location filename="../app/formatsgui/postimportdialog.cpp" line="288"/>
+        <location filename="../app/formatsgui/postimportdialog.cpp" line="289"/>
         <source>No unknown aliases in this row</source>
         <translation>В этой строке нет неизвестных псевдонимов</translation>
     </message>
     <message>
-        <location filename="../app/formatsgui/postimportdialog.cpp" line="377"/>
+        <location filename="../app/formatsgui/postimportdialog.cpp" line="378"/>
         <source>No ambiguous subcategory at this record</source>
         <translation>У этой записи нет неоднозначной подкатегории</translation>
     </message>
     <message>
-        <location filename="../app/formatsgui/postimportdialog.cpp" line="381"/>
+        <location filename="../app/formatsgui/postimportdialog.cpp" line="382"/>
         <source>Select category</source>
         <translation>Выберите категорию</translation>
     </message>
     <message>
-        <location filename="../app/formatsgui/postimportdialog.cpp" line="407"/>
+        <location filename="../app/formatsgui/postimportdialog.cpp" line="408"/>
         <source>Candidate duplicates</source>
         <translation>Дубликаты кандидата</translation>
     </message>
@@ -1455,12 +1460,12 @@ or manually add it to %2.</source>
         <translation>нет</translation>
     </message>
     <message>
-        <location filename="../core/genericdatabase.cpp" line="452"/>
+        <location filename="../core/genericdatabase.cpp" line="457"/>
         <source>Can&apos;t enable extension load, code: %1</source>
         <translation>Не могу разрешить загрузку расширений, код: %1</translation>
     </message>
     <message>
-        <location filename="../core/genericdatabase.cpp" line="458"/>
+        <location filename="../core/genericdatabase.cpp" line="463"/>
         <source>Can&apos;t load ICU extension, code %1:
 %2
 Rebuild SQLite with ICU support or provide ICU library as extension</source>
@@ -1469,12 +1474,12 @@ Rebuild SQLite with ICU support or provide ICU library as extension</source>
 Пересоберите SQLite с поддержкой ICU или добавьте библиотеку ICU как расширение</translation>
     </message>
     <message>
-        <location filename="../core/genericdatabase.cpp" line="466"/>
+        <location filename="../core/genericdatabase.cpp" line="471"/>
         <source>ICU extension load failed</source>
         <translation>Ошибка загрузки расширения ICU</translation>
     </message>
     <message>
-        <location filename="../core/genericdatabase.cpp" line="485"/>
+        <location filename="../core/genericdatabase.cpp" line="490"/>
         <source>Can&apos;t check ICU presence</source>
         <translation>Не могу проверить наличие ICU</translation>
     </message>

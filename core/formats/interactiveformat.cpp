@@ -438,6 +438,7 @@ bool ImpRecCandidate::needAddAlias()
         || state==UnknownUnit
         || state==UnknownAlias
         || state==UnknownCategory
+        || state==UnknownSubCategory
         || state==UnknownTransType;
 }
 
