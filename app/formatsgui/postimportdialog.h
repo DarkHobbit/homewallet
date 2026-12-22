@@ -69,6 +69,7 @@ private slots:
     void on_cbShowOnlyProblematic_stateChanged(int);
     void on_actConfirmDup_triggered();
     void on_actNotDup_triggered();
+    void on_btnOrganizer_clicked();
 };
 
 #endif // POSTIMPORTDIALOG_H

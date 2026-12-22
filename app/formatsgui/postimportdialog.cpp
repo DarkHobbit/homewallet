@@ -19,6 +19,7 @@
 
 #include "adddefaultunitdialog.h"
 #include "aliasdialog.h"
+#include "categoryorganizerwindow.h"
 #include "formats/commonexpimpdef.h"
 #include "globals.h"
 #include "helpers.h"
@@ -435,5 +436,13 @@ void PostImportDialog::on_actNotDup_triggered()
     c->state = ImpRecCandidate::ReadyToImport;
     c->forceNotDup = true;
     updateView();
+}
+
+
+void PostImportDialog::on_btnOrganizer_clicked()
+{
+    CategoryOrganizerWindow* w = new CategoryOrganizerWindow(db, 0);
+    w->setWindowModality(Qt::WindowModal); // else window will not responding
+    w->show();
 }
 
